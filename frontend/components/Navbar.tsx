@@ -60,7 +60,7 @@ const Navbar: React.FC<NavbarProps> = ({ currentTheme, onThemeChange, activeThem
 
   return (
     <nav className={`fixed top-0 left-0 right-0 z-[100] h-20 flex items-center px-6 md:px-12 justify-between border-b transition-all duration-500 ${scrolled ? (activeTheme === 'dark' ? 'glass border-white/5' : 'bg-white/80 backdrop-blur-xl border-slate-200') : 'bg-transparent border-transparent'}`}>
-      <Link to="/" className="flex flex-col">
+      <Link to="/" onClick={() => { window.scrollTo({ top: 0, behavior: 'smooth' }); }} className="flex flex-col">
         <span className={`font-black text-2xl tracking-tighter transition-colors ${activeTheme === 'dark' ? 'text-white' : 'text-slate-900'}`}>STYLE<span className="text-brand-500">GENIE</span></span>
         <span className={`text-[8px] font-bold tracking-[0.5em] uppercase -mt-1 ${activeTheme === 'dark' ? 'text-white/30' : 'text-slate-400'}`}>Digital Atelier</span>
       </Link>

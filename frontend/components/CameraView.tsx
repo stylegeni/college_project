@@ -147,38 +147,38 @@ const CameraView: React.FC<CameraViewProps> = ({ product, onCapture, onClose }) 
       )}
 
       {/* TOP BAR OVERLAY — Layer 50 */}
-      <div className="absolute top-0 inset-x-0 p-8 flex justify-between items-start z-50 pointer-events-none">
+      <div className="absolute top-0 inset-x-0 p-4 sm:p-8 flex justify-between items-start z-50 pointer-events-none">
         <div className="pointer-events-auto">
-          <button onClick={onClose} className="p-4 bg-white/5 backdrop-blur-3xl rounded-full text-white border border-white/10 hover:bg-white/20 transition-all active:scale-90">
-            <X className="w-6 h-6" />
+          <button onClick={onClose} className="p-3 sm:p-4 bg-white/5 backdrop-blur-3xl rounded-full text-white border border-white/10 hover:bg-white/20 transition-all active:scale-90">
+            <X className="w-5 sm:w-6 h-5 sm:h-6" />
           </button>
         </div>
 
         <div className="pointer-events-auto animate-in slide-in-from-right-8 duration-700 delay-200">
-            <div className="glass p-4 rounded-[2rem] border-white/10 w-48 shadow-2xl flex flex-col gap-3">
-                <div className="aspect-square rounded-2xl bg-white overflow-hidden border border-white/5 relative">
+            <div className="glass p-3 sm:p-4 rounded-[1.5rem] sm:rounded-[2rem] border-white/10 w-36 sm:w-48 shadow-2xl flex flex-col gap-2 sm:gap-3">
+                <div className="aspect-square rounded-xl sm:rounded-2xl bg-white overflow-hidden border border-white/5 relative">
                     <img src={product.imageUrl} alt={product.name} className="w-full h-full object-cover" />
                     <div className="absolute inset-0 bg-brand-500/10 animate-pulse"></div>
                 </div>
-                <div className="px-1">
+                <div className="px-0.5 sm:px-1">
                     <div className="flex items-center gap-1.5 mb-1">
                         <div className="w-1.5 h-1.5 rounded-full bg-brand-500 animate-ping"></div>
                         <span className="text-[8px] font-black uppercase tracking-widest text-brand-500">Fitting {product.id.split('-')[1]}</span>
                     </div>
-                    <h3 className="text-[10px] font-bold text-white leading-tight mb-1 truncate uppercase tracking-tighter">{product.name}</h3>
+                    <h3 className="text-[9px] sm:text-[10px] font-bold text-white leading-tight mb-1 truncate uppercase tracking-tighter">{product.name}</h3>
                 </div>
             </div>
         </div>
       </div>
 
       {/* BOTTOM CONTROLS OVERLAY — Layer 50 (fully transparent, floats over camera) */}
-      <div className="absolute inset-x-0 bottom-0 p-6 pb-8 flex flex-col items-center gap-4 z-50 pointer-events-none">
-        <div className="flex flex-col items-center gap-2">
-            <p className="text-[10px] font-black uppercase tracking-[0.4em] text-white/70 drop-shadow-lg">3D Biometric Analysis</p>
-            <div className="flex items-center gap-3">
-                <div className="flex items-center gap-2 text-[9px] font-bold text-brand-500 uppercase drop-shadow-lg"><Scan className="w-3 h-3" /> Face Lock</div>
+      <div className="absolute inset-x-0 bottom-0 p-4 sm:p-6 pb-6 sm:pb-8 flex flex-col items-center gap-3 sm:gap-4 z-50 pointer-events-none">
+        <div className="flex flex-col items-center gap-1.5 sm:gap-2">
+            <p className="text-[9px] sm:text-[10px] font-black uppercase tracking-[0.4em] text-white/70 drop-shadow-lg">3D Biometric Analysis</p>
+            <div className="flex items-center gap-2 sm:gap-3">
+                <div className="flex items-center gap-1.5 sm:gap-2 text-[8px] sm:text-[9px] font-bold text-brand-500 uppercase drop-shadow-lg"><Scan className="w-3 h-3" /> Face Lock</div>
                 <div className="w-px h-3 bg-white/20"></div>
-                <div className="flex items-center gap-2 text-[9px] font-bold text-green-500 uppercase drop-shadow-lg"><ShieldCheck className="w-3 h-3" /> Secure Stream</div>
+                <div className="flex items-center gap-1.5 sm:gap-2 text-[8px] sm:text-[9px] font-bold text-green-500 uppercase drop-shadow-lg"><ShieldCheck className="w-3 h-3" /> Secure Stream</div>
             </div>
         </div>
 
@@ -187,16 +187,16 @@ const CameraView: React.FC<CameraViewProps> = ({ product, onCapture, onClose }) 
             <button 
               onClick={handleCapture} 
               disabled={!isCameraReady || !!countdown}
-              className={`group relative w-20 h-20 rounded-full border-4 border-white/30 p-2 hover:scale-105 active:scale-95 transition-all shadow-2xl ${(!isCameraReady || countdown) ? 'opacity-30 grayscale cursor-not-allowed' : 'opacity-100'}`}
+              className={`group relative w-16 sm:w-20 h-16 sm:h-20 rounded-full border-4 border-white/30 p-2 hover:scale-105 active:scale-95 transition-all shadow-2xl ${(!isCameraReady || countdown) ? 'opacity-30 grayscale cursor-not-allowed' : 'opacity-100'}`}
             >
               <div className="w-full h-full bg-white rounded-full flex items-center justify-center relative overflow-hidden">
-                 <Camera className="w-7 h-7 text-black transition-transform group-hover:scale-110" />
+                 <Camera className="w-6 sm:w-7 h-6 sm:h-7 text-black transition-transform group-hover:scale-110" />
                  <div className="absolute inset-0 bg-brand-500 opacity-0 group-hover:opacity-10 transition-opacity"></div>
               </div>
             </button>
         </div>
 
-        <div className="flex items-center gap-12 text-[8px] font-black uppercase tracking-[0.4em] text-white/30 drop-shadow-lg">
+        <div className="hidden sm:flex items-center gap-12 text-[8px] font-black uppercase tracking-[0.4em] text-white/30 drop-shadow-lg">
             <span className="flex items-center gap-2">V-SYTH v4.2</span>
             <span className="flex items-center gap-2">Precision Optics v2.0</span>
         </div>

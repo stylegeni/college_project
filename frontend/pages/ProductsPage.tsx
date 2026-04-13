@@ -57,34 +57,34 @@ const ProductsPage: React.FC<ProductsPageProps> = ({ activeTheme, onTryOn, onUpl
   const isDark = activeTheme === 'dark';
 
   return (
-    <div className={`min-h-screen pt-32 pb-20 transition-colors duration-500 ${isDark ? 'bg-onyx' : 'bg-[#F9F9FB]'}`}>
-      <div className="max-w-7xl mx-auto px-6 md:px-12">
+    <div className={`min-h-screen pt-24 sm:pt-32 pb-20 transition-colors duration-500 ${isDark ? 'bg-onyx' : 'bg-[#F9F9FB]'}`}>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12">
         {/* Page Header */}
-        <header className="mb-24 flex flex-col md:flex-row md:items-end justify-between gap-8 animate-in fade-in slide-in-from-bottom-6 duration-1000">
+        <header className="mb-12 sm:mb-16 md:mb-24 flex flex-col md:flex-row md:items-end justify-between gap-6 sm:gap-8 animate-in fade-in slide-in-from-bottom-6 duration-1000">
           <div>
-            <h1 className={`text-6xl md:text-8xl font-black tracking-tighter mb-4 leading-[0.85] ${isDark ? 'text-white' : 'text-slate-900'}`}>
+            <h1 className={`text-4xl sm:text-6xl md:text-8xl font-black tracking-tighter mb-3 sm:mb-4 leading-[0.85] ${isDark ? 'text-white' : 'text-slate-900'}`}>
               All <span className="text-brand-500 italic">Products</span>
             </h1>
-            <p className={`text-lg md:text-xl font-light max-w-2xl ${isDark ? 'text-white/40' : 'text-slate-500'}`}>
+            <p className={`text-base sm:text-lg md:text-xl font-light max-w-2xl ${isDark ? 'text-white/40' : 'text-slate-500'}`}>
               Select any product to try it on with your camera. AI-powered styling in seconds.
             </p>
           </div>
           <button
             onClick={() => setShowModal(true)}
-            className="flex items-center gap-3 px-8 py-4 bg-brand-500 text-white rounded-2xl font-black text-[10px] uppercase tracking-[0.2em] hover:bg-brand-600 transition-all shadow-xl shadow-brand-500/20 active:scale-95 flex-shrink-0"
+            className="w-full sm:w-auto flex items-center justify-center gap-3 px-6 sm:px-8 py-3.5 sm:py-4 bg-brand-500 text-white rounded-2xl font-black text-[10px] uppercase tracking-[0.2em] hover:bg-brand-600 transition-all shadow-xl shadow-brand-500/20 active:scale-95 flex-shrink-0"
           >
             <Plus className="w-4 h-4" /> Upload Product
           </button>
         </header>
 
         {/* Men's Collection */}
-        <section className="mb-32">
-          <div className="flex items-center gap-4 mb-12">
+        <section className="mb-16 sm:mb-24 md:mb-32">
+          <div className="flex items-center gap-4 mb-8 sm:mb-12">
             <div className="h-px flex-1 bg-brand-500/20"></div>
             <h2 className={`text-[10px] font-black uppercase tracking-[0.5em] ${isDark ? 'text-brand-500' : 'text-brand-600'}`}>Men's Collection</h2>
             <div className="h-px flex-1 bg-brand-500/20"></div>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-12 gap-y-20">
+          <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-x-4 sm:gap-x-8 md:gap-x-12 gap-y-10 sm:gap-y-14 md:gap-y-20">
             {menProducts.map(product => (
               <ProductCard key={product.id} product={product} onTryOn={onTryOn} onUploadTryOn={onUploadTryOn} activeTheme={activeTheme} />
             ))}
@@ -93,12 +93,12 @@ const ProductsPage: React.FC<ProductsPageProps> = ({ activeTheme, onTryOn, onUpl
 
         {/* Women's Collection */}
         <section>
-          <div className="flex items-center gap-4 mb-12">
+          <div className="flex items-center gap-4 mb-8 sm:mb-12">
             <div className="h-px flex-1 bg-brand-500/20"></div>
             <h2 className={`text-[10px] font-black uppercase tracking-[0.5em] ${isDark ? 'text-brand-500' : 'text-brand-600'}`}>Women's Collection</h2>
             <div className="h-px flex-1 bg-brand-500/20"></div>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-12 gap-y-20">
+          <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-x-4 sm:gap-x-8 md:gap-x-12 gap-y-10 sm:gap-y-14 md:gap-y-20">
             {womenProducts.map(product => (
               <ProductCard key={product.id} product={product} onTryOn={onTryOn} onUploadTryOn={onUploadTryOn} activeTheme={activeTheme} />
             ))}

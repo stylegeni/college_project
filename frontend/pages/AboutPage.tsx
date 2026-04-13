@@ -9,30 +9,30 @@ interface AboutPageProps {
 
 const AboutPage: React.FC<AboutPageProps> = ({ activeTheme }) => {
   return (
-    <div className={`min-h-screen pt-32 pb-20 transition-colors duration-500 ${activeTheme === 'dark' ? 'bg-onyx' : 'bg-[#F9F9FB]'}`}>
-      <div className="max-w-7xl mx-auto px-6 md:px-12">
+    <div className={`min-h-screen pt-24 sm:pt-32 pb-20 transition-colors duration-500 ${activeTheme === 'dark' ? 'bg-onyx' : 'bg-[#F9F9FB]'}`}>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12">
 
         {/* Mission */}
-        <section className="mb-32 animate-in fade-in slide-in-from-bottom-8 duration-1000">
-          <div className={`inline-flex items-center gap-2 px-4 py-1.5 rounded-full mb-6 border ${activeTheme === 'dark' ? 'bg-brand-500/10 border-brand-500/20' : 'bg-brand-500/5 border-brand-500/20'}`}>
+        <section className="mb-16 sm:mb-24 md:mb-32 animate-in fade-in slide-in-from-bottom-8 duration-1000">
+          <div className={`inline-flex items-center gap-2 px-4 py-1.5 rounded-full mb-4 sm:mb-6 border ${activeTheme === 'dark' ? 'bg-brand-500/10 border-brand-500/20' : 'bg-brand-500/5 border-brand-500/20'}`}>
             <Sparkles className="w-3 h-3 text-brand-500" />
             <span className="text-[10px] font-black uppercase tracking-[0.3em] text-brand-500">About StyleGenie</span>
           </div>
-          <h1 className={`text-6xl md:text-8xl font-black tracking-tighter mb-8 leading-[0.85] ${activeTheme === 'dark' ? 'text-white' : 'text-slate-900'}`}>
+          <h1 className={`text-4xl sm:text-6xl md:text-8xl font-black tracking-tighter mb-5 sm:mb-8 leading-[0.85] ${activeTheme === 'dark' ? 'text-white' : 'text-slate-900'}`}>
             The Future of <br/><span className="text-brand-500 italic">Fitting Rooms.</span>
           </h1>
-          <p className={`text-lg md:text-xl font-light leading-relaxed max-w-3xl ${activeTheme === 'dark' ? 'text-white/40' : 'text-slate-500'}`}>
+          <p className={`text-base sm:text-lg md:text-xl font-light leading-relaxed max-w-3xl ${activeTheme === 'dark' ? 'text-white/40' : 'text-slate-500'}`}>
             StyleGenie is an AI-powered virtual try-on platform that lets you see how clothes, eyewear, and accessories look on you — before you buy. No more guessing in online shopping, no more return hassles.
           </p>
         </section>
 
         {/* How the project works */}
-        <section className="mb-32">
-          <h2 className={`text-4xl md:text-6xl font-black tracking-tighter mb-16 ${activeTheme === 'dark' ? 'text-white' : 'text-slate-900'}`}>
+        <section className="mb-16 sm:mb-24 md:mb-32">
+          <h2 className={`text-3xl sm:text-4xl md:text-6xl font-black tracking-tighter mb-10 sm:mb-16 ${activeTheme === 'dark' ? 'text-white' : 'text-slate-900'}`}>
             How It <span className="text-brand-500 italic">Works</span>
           </h2>
           
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 sm:gap-16">
             {/* Left — Step-by-step */}
             <div className="flex flex-col gap-12">
               {[
@@ -58,7 +58,7 @@ const AboutPage: React.FC<AboutPageProps> = ({ activeTheme }) => {
             </div>
 
             {/* Right — Why Customers Love It */}
-            <div className={`p-12 rounded-[3rem] border h-fit sticky top-28 ${activeTheme === 'dark' ? 'bg-white/[0.02] border-white/5' : 'bg-white border-slate-200 shadow-xl'}`}>
+            <div className={`p-8 sm:p-12 rounded-[2rem] sm:rounded-[3rem] border h-fit lg:sticky lg:top-28 ${activeTheme === 'dark' ? 'bg-white/[0.02] border-white/5' : 'bg-white border-slate-200 shadow-xl'}`}>
               <h3 className={`text-2xl font-black tracking-tight mb-8 ${activeTheme === 'dark' ? 'text-white' : 'text-slate-900'}`}>Why Customers Love It</h3>
               <div className="flex flex-col gap-6">
                 {[
@@ -86,13 +86,13 @@ const AboutPage: React.FC<AboutPageProps> = ({ activeTheme }) => {
         </section>
 
         {/* Privacy */}
-        <section className={`p-12 md:p-16 rounded-[3rem] border ${activeTheme === 'dark' ? 'bg-white/[0.02] border-white/5' : 'bg-white border-slate-200 shadow-xl'}`}>
-          <div className="flex items-start gap-6">
-            <div className={`w-16 h-16 rounded-2xl flex items-center justify-center flex-shrink-0 ${activeTheme === 'dark' ? 'bg-green-500/10' : 'bg-green-500/5'}`}>
-              <ShieldCheck className="w-7 h-7 text-green-500" />
+        <section className={`p-6 sm:p-10 md:p-16 rounded-[2rem] sm:rounded-[3rem] border ${activeTheme === 'dark' ? 'bg-white/[0.02] border-white/5' : 'bg-white border-slate-200 shadow-xl'}`}>
+          <div className="flex flex-col sm:flex-row items-start gap-4 sm:gap-6">
+            <div className={`w-12 sm:w-16 h-12 sm:h-16 rounded-xl sm:rounded-2xl flex items-center justify-center flex-shrink-0 ${activeTheme === 'dark' ? 'bg-green-500/10' : 'bg-green-500/5'}`}>
+              <ShieldCheck className="w-6 sm:w-7 h-6 sm:h-7 text-green-500" />
             </div>
             <div>
-              <h3 className={`text-2xl font-black tracking-tight mb-3 ${activeTheme === 'dark' ? 'text-white' : 'text-slate-900'}`}>Your Privacy Matters</h3>
+              <h3 className={`text-xl sm:text-2xl font-black tracking-tight mb-2 sm:mb-3 ${activeTheme === 'dark' ? 'text-white' : 'text-slate-900'}`}>Your Privacy Matters</h3>
               <p className={`text-sm leading-relaxed max-w-2xl ${activeTheme === 'dark' ? 'text-white/40' : 'text-slate-500'}`}>
                 Your privacy is our priority. Camera images are processed in real-time solely to generate your virtual try-on. We do not store, log, or share your photos, and no personal data is ever saved to our systems.
               </p>

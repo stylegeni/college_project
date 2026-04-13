@@ -117,6 +117,7 @@ Also provide a brief JSON analysis:
   // 2. gemini-3.1-flash-image-preview (newer, recommended by Google)
   const MODELS_TO_TRY = ['gemini-2.5-flash-image', 'gemini-3.1-flash-image-preview'];
   const MAX_RETRIES_PER_MODEL = 3;
+  let lastErrorMessage = '';
 
   for (const modelName of MODELS_TO_TRY) {
     console.log(`Trying model: ${modelName}`);
@@ -129,6 +130,7 @@ Also provide a brief JSON analysis:
         }
 
         // Use the contents format from official Google docs
+        // responseModalities is REQUIRED for models to return images
         const response = await ai.models.generateContent({
           model: modelName,
           contents: [
@@ -141,11 +143,23 @@ Also provide a brief JSON analysis:
               ]
             }
           ],
+          config: {
+            responseModalities: ['TEXT', 'IMAGE'],
+          },
         });
+
+        console.log(`[${modelName}] Response received, candidates:`, response.candidates?.length);
 
         let generatedImage = '';
         let textOutput = '';
         const parts = response.candidates?.[0]?.content?.parts || [];
+        
+        if (parts.length === 0) {
+          const finishReason = response.candidates?.[0]?.finishReason;
+          console.warn(`[${modelName}] No parts in response. finishReason: ${finishReason}`);
+          throw new Error(`EMPTY_RESPONSE: No content parts returned (finishReason: ${finishReason})`);
+        }
+
         for (const part of parts) {
           if (part.inlineData) {
             generatedImage = `data:image/png;base64,${part.inlineData.data}`;
@@ -188,11 +202,11 @@ Also provide a brief JSON analysis:
 
         if (!generatedImage) {
           const finishReason = response.candidates?.[0]?.finishReason;
-          console.warn(`No image returned. finishReason: ${finishReason}, textOutput: ${textOutput.substring(0, 200)}`);
+          console.warn(`No image returned. finishReason: ${finishReason}, textOutput: ${textOutput.substring(0, 300)}`);
           if (finishReason === 'SAFETY' || finishReason === 'RECITATION') {
             throw new Error("SAFETY_FILTER");
           }
-          throw new Error("EMPTY_IMAGE");
+          throw new Error("EMPTY_IMAGE: Model returned text but no image");
         }
 
         console.log(`Success with model ${modelName} on attempt ${attempt + 1}`);
@@ -200,12 +214,17 @@ Also provide a brief JSON analysis:
 
       } catch (error: any) {
         const msg = (error.message || '').toLowerCase();
+        lastErrorMessage = error.message || 'Unknown error';
         console.error(`[${modelName}] Attempt ${attempt + 1} failed:`, error.message);
+
+        // API key / authentication errors - fail fast, no point retrying
+        if (msg.includes('api key') || msg.includes('unauthorized') || msg.includes('403') || msg.includes('401') || msg.includes('api_key_invalid')) {
+          throw new Error("API key error. Please check your Gemini API key configuration.");
+        }
 
         // If it's a model-level error (not found, unsupported), skip to next model
         const isModelError = msg.includes('not found') || 
                              msg.includes('not supported') ||
-                             msg.includes('invalid') ||
                              msg.includes('permission');
         if (isModelError) {
           console.warn(`Model ${modelName} not available, trying next model...`);
@@ -213,19 +232,28 @@ Also provide a brief JSON analysis:
         }
 
         // Safety filter - don't retry, throw immediately
-        if (msg.includes('safety_filter') || msg.includes('safety')) {
+        if (msg.includes('safety_filter') || msg.includes('safety') || msg.includes('blocked')) {
           throw new Error("The image could not be generated due to content safety guidelines. Please try a different photo with better lighting or a neutral background.");
+        }
+
+        // Rate limit errors
+        if (msg.includes('rate limit') || msg.includes('quota') || msg.includes('resource exhausted') || msg.includes('429')) {
+          if (attempt < MAX_RETRIES_PER_MODEL - 1) {
+            console.warn(`Rate limited, waiting longer before retry...`);
+            await new Promise(resolve => setTimeout(resolve, 5000 + attempt * 3000));
+            continue;
+          }
+          throw new Error("API rate limit reached. Please wait a moment and try again.");
         }
 
         // Retryable errors
         const isRetryable = msg.includes('empty_image') ||
+                            msg.includes('empty_response') ||
                             msg.includes('internal') ||
                             msg.includes('overloaded') ||
                             msg.includes('unavailable') ||
-                            msg.includes('resource exhausted') ||
                             msg.includes('500') ||
-                            msg.includes('503') ||
-                            msg.includes('error');
+                            msg.includes('503');
 
         if (isRetryable && attempt < MAX_RETRIES_PER_MODEL - 1) {
           continue; // retry same model
@@ -243,6 +271,6 @@ Also provide a brief JSON analysis:
     }
   }
 
-  // All models and retries exhausted
-  throw new Error("The AI couldn't generate the try-on image after multiple attempts. This can happen with complex poses or angles. Try a front-facing photo with good lighting.");
+  // All models and retries exhausted - include actual error details
+  throw new Error(`Try-on generation failed after all attempts. Last error: ${lastErrorMessage}. Please try again with a clear, front-facing photo.`);
 };

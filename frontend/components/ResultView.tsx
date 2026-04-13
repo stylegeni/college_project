@@ -54,7 +54,7 @@ const ResultView: React.FC<ResultViewProps> = ({
   };
 
   return (
-    <div className={`fixed inset-0 z-[90] overflow-y-auto pt-24 pb-20 px-6 md:px-12 flex flex-col items-center animate-in fade-in duration-1000 transition-colors duration-500 ${activeTheme === 'dark' ? 'bg-onyx' : 'bg-[#F9F9FB]'}`}>
+    <div className={`fixed inset-0 z-[90] overflow-y-auto pt-20 sm:pt-24 pb-20 px-4 sm:px-6 md:px-12 flex flex-col items-center animate-in fade-in duration-1000 transition-colors duration-500 ${activeTheme === 'dark' ? 'bg-onyx' : 'bg-[#F9F9FB]'}`}>
       <div className="max-w-6xl w-full">
         {/* Go Back Button */}
         <button
@@ -64,10 +64,10 @@ const ResultView: React.FC<ResultViewProps> = ({
           <ArrowLeft className="w-4 h-4" /> Go Back
         </button>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start mb-20">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-10 lg:gap-12 items-start mb-16 sm:mb-20">
           
           {/* Visual Presentation */}
-          <div className="flex flex-col gap-6 sticky top-28">
+          <div className="flex flex-col gap-4 sm:gap-6 lg:sticky lg:top-28">
               <div className={`relative aspect-[4/5] rounded-[3rem] overflow-hidden border transition-colors shadow-2xl group ${activeTheme === 'dark' ? 'bg-surface border-white/10' : 'bg-white border-slate-200'}`}>
                   <img 
                       src={showOriginal ? originalImage : (resultImage || originalImage)} 
@@ -133,23 +133,23 @@ const ResultView: React.FC<ResultViewProps> = ({
                   )}
               </div>
               
-              <div className="flex gap-4">
-                  <button onClick={onRetake} className={`flex-1 py-5 rounded-[2rem] border font-black text-[10px] uppercase tracking-widest transition-all flex items-center justify-center gap-3 active:scale-95 ${activeTheme === 'dark' ? 'bg-white/5 border-white/10 text-white hover:bg-white/10' : 'bg-white border-slate-200 text-slate-600 hover:bg-slate-50 shadow-sm'}`}>
+              <div className="flex flex-col sm:flex-row gap-3 sm:gap-4">
+                  <button onClick={onRetake} className={`flex-1 py-4 sm:py-5 rounded-[1.5rem] sm:rounded-[2rem] border font-black text-[10px] uppercase tracking-widest transition-all flex items-center justify-center gap-3 active:scale-95 ${activeTheme === 'dark' ? 'bg-white/5 border-white/10 text-white hover:bg-white/10' : 'bg-white border-slate-200 text-slate-600 hover:bg-slate-50 shadow-sm'}`}>
                       <RefreshCw className="w-4 h-4" /> New Session
                   </button>
-                  <button onClick={handleDownload} disabled={!resultImage} className={`flex-1 py-5 rounded-[2rem] font-black text-[10px] uppercase tracking-widest transition-all flex items-center justify-center gap-3 shadow-xl shadow-brand-500/20 active:scale-95 text-white ${!resultImage ? 'opacity-40 cursor-not-allowed' : ''} ${activeTheme === 'dark' ? 'bg-brand-600 hover:bg-brand-500' : 'bg-slate-900 hover:bg-brand-600'}`}>
+                  <button onClick={handleDownload} disabled={!resultImage} className={`flex-1 py-4 sm:py-5 rounded-[1.5rem] sm:rounded-[2rem] font-black text-[10px] uppercase tracking-widest transition-all flex items-center justify-center gap-3 shadow-xl shadow-brand-500/20 active:scale-95 text-white ${!resultImage ? 'opacity-40 cursor-not-allowed' : ''} ${activeTheme === 'dark' ? 'bg-brand-600 hover:bg-brand-500' : 'bg-slate-900 hover:bg-brand-600'}`}>
                       <Download className="w-4 h-4" /> Capture Snapshot
                   </button>
               </div>
           </div>
 
           {/* Fit Analysis & Recommendation */}
-          <div className="flex flex-col gap-8 pt-8 lg:pt-0">
-              <div className="space-y-4">
+          <div className="flex flex-col gap-6 sm:gap-8 pt-0 lg:pt-0">
+              <div className="space-y-3 sm:space-y-4">
                   <div className={`inline-block px-3 py-1 rounded-lg border transition-colors ${activeTheme === 'dark' ? 'bg-brand-500/10 border-brand-500/20' : 'bg-brand-500/5 border-brand-500/20'}`}>
                       <span className="text-[10px] font-black text-brand-500 uppercase tracking-widest">Digital Optician Report</span>
                   </div>
-                  <h1 className={`text-5xl md:text-7xl font-black tracking-tighter leading-[0.9] transition-colors ${activeTheme === 'dark' ? 'text-white' : 'text-slate-900'}`}>{product.name}</h1>
+                  <h1 className={`text-3xl sm:text-5xl md:text-7xl font-black tracking-tighter leading-[0.9] transition-colors ${activeTheme === 'dark' ? 'text-white' : 'text-slate-900'}`}>{product.name}</h1>
                   <div className="flex items-center gap-6">
                       <span className={`text-4xl font-black transition-colors ${activeTheme === 'dark' ? 'text-white' : 'text-slate-900'}`}>${product.price}</span>
                       <div className="flex items-center gap-2 px-3 py-1 rounded-full bg-green-500/10 border border-green-500/20">
@@ -210,7 +210,7 @@ const ResultView: React.FC<ResultViewProps> = ({
                     </div>
                 </div>
                 
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-8">
                     {recommendedProducts.map(recProduct => (
                         <div key={recProduct.id} className="group cursor-pointer" onClick={() => onTryAnother(recProduct)}>
                             <div className={`relative aspect-[3/4] rounded-[2.5rem] overflow-hidden border mb-4 transition-all ${activeTheme === 'dark' ? 'bg-white/5 border-white/10 group-hover:border-brand-500/50' : 'bg-white border-slate-200 group-hover:border-brand-500/50'}`}>
@@ -247,7 +247,7 @@ const ResultView: React.FC<ResultViewProps> = ({
                     </div>
                 </div>
                 
-                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-6">
+                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-6">
                     {moreProducts.map(p => (
                         <div key={p.id} className="group cursor-pointer" onClick={() => onTryAnother(p)}>
                             <div className={`relative aspect-[3/4] rounded-2xl overflow-hidden border mb-3 transition-all ${activeTheme === 'dark' ? 'bg-white/5 border-white/10 group-hover:border-brand-500/50' : 'bg-white border-slate-200 group-hover:border-brand-500/50 shadow-sm'}`}>
